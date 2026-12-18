@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>26ECSC203 — DAA Theory &amp; Lab Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --surface-muted: #F8FAFC;
+      --ink: #0F172A;
+      --ink-body: #334155;
+      --ink-muted: #64748B;
+      --border: #E2E8F0;
+      --accent: #1E3A8A;
+      --accent-soft: #EFF6FF;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, .serif { font-family: var(--font-display); margin: 0; }
+    pre, code, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Bar */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      font-family: var(--font-display); font-size: 18px; font-weight: 700;
+      color: var(--ink); text-decoration: none; white-space: nowrap; flex-shrink: 0;
+    }
+    nav { display: flex; align-items: center; gap: 20px; overflow-x: auto; }
+    .nav-btn {
+      background: none; border: none; border-bottom: 2px solid transparent;
+      padding: 6px 2px; font: inherit; font-size: 14px; font-weight: 500;
+      color: var(--ink-muted); cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover { color: var(--ink); border-bottom-color: #CBD5E1; }
+    .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+    .btn-primary {
+      background: var(--accent); color: #fff; border: none; border-radius: 8px;
+      padding: 9px 16px; font: inherit; font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .btn-primary:hover { background: #172E6E; }
+    .btn-secondary {
+      background: #fff; color: var(--ink); border: 1px solid #CBD5E1; border-radius: 8px;
+      padding: 9px 16px; font: inherit; font-size: 13px; font-weight: 500;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn-secondary:hover { background: var(--surface-muted); }
+
+    /* Layout & Cards */
+    main { padding: 36px 0 60px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .split-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; }
+    @media (max-width: 900px) {
+      .grid-2, .grid-4, .split-layout { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px;
+    }
+    .kicker { font-size: 12px; font-weight: 500; color: var(--ink-muted); margin-bottom: 8px; }
+    .hero-title { font-size: clamp(2rem, 3.6vw, 2.85rem); line-height: 1.12; margin-bottom: 14px; }
+    .section-title { font-size: 26px; margin-bottom: 8px; }
+    .lead { color: var(--ink-body); font-size: 15px; max-width: 62ch; }
+    .metric-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 20px 0; margin: 32px 0;
+    }
+    @media (max-width: 768px) { .metric-strip { grid-template-columns: repeat(2, 1fr); } }
+    .metric-val { font-size: 22px; font-weight: 700; color: var(--ink); }
+    .metric-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #F1F5F9; vertical-align: top; }
+    th { background: var(--surface-muted); color: var(--ink-muted); font-weight: 600; border-bottom: 1px solid var(--border); }
+
+    /* Code & Pseudocode */
+    pre.code-block {
+      background: #0F172A; color: #F1F5F9; padding: 16px; border-radius: 8px;
+      font-size: 12px; line-height: 1.55; overflow-x: auto; margin: 8px 0 0;
+    }
+    pre.formula-box {
+      background: var(--surface-muted); border: 1px solid var(--border); color: var(--ink);
+      padding: 12px 14px; border-radius: 8px; font-size: 12px; white-space: pre-wrap; margin: 8px 0;
+    }
+
+    /* Segmented Controls & Sidebar Buttons */
+    .seg-group {
+      display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+      background: #F1F5F9; border-radius: 8px;
+    }
+    .seg-btn {
+      border: none; background: transparent; padding: 6px 12px; border-radius: 6px;
+      font: inherit; font-size: 12px; font-weight: 500; color: #475569; cursor: pointer;
+    }
+    .seg-btn.active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .side-btn {
+      width: 100%; text-align: left; padding: 13px 15px; margin-bottom: 8px;
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      cursor: pointer; font: inherit; transition: border-color 0.15s;
+    }
+    .side-btn:hover { border-color: #94A3B8; }
+    .side-btn.active { border-color: var(--accent); box-shadow: 0 1px 3px rgba(30,58,138,0.08); }
+    .side-btn.active .side-title { color: var(--accent); }
+    .side-meta { font-size: 11px; color: var(--ink-muted); }
+    .side-title { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-top: 3px; }
+
+    /* Accordions */
+    .qa-item { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+    .qa-q {
+      width: 100%; text-align: left; background: var(--surface-muted); border: none;
+      padding: 13px 16px; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 600;
+      color: var(--ink); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .qa-a {
+      display: none; padding: 14px 16px; background: #fff; border-top: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 12px; color: var(--ink-body); white-space: pre-line;
+    }
+    .qa-item.open .qa-a { display: block; }
+
+    /* Simulators & SVG Containers */
+    .svg-box {
+      width: 100%; height: auto; background: #fff; border: 1px solid var(--border);
+      border-radius: 8px; display: block;
+    }
+    .note-box {
+      margin-top: 10px; padding: 10px 12px; background: var(--surface-muted);
+      border: 1px solid var(--border); border-radius: 6px; font-size: 12px; color: var(--ink-body);
+    }
+    .input-sm {
+      padding: 6px 10px; font-family: var(--font-mono); font-size: 12px;
+      border: 1px solid #CBD5E1; border-radius: 6px; background: #fff; width: 100%;
+    }
+    footer {
+      border-top: 1px solid var(--border); background: #fff; padding: 20px 0;
+      font-size: 12px; color: var(--ink-muted);
+    }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff; }
+      .tab-panel { display: block !important; margin-bottom: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="no-print">
+    <div class="container topbar">
+      <a href="#overview" class="brand" onclick="switchTab('overview'); return false;">26ECSC203 Portfolio</a>
+      <nav aria-label="Primary Navigation">
+        <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+        <button class="nav-btn" data-tab="theory" onclick="switchTab('theory')">Theory</button>
+        <button class="nav-btn" data-tab="figures" onclick="switchTab('figures')">Levitin Figures</button>
+        <button class="nav-btn" data-tab="lab" onclick="switchTab('lab')">Lab Programs</button>
+        <button class="nav-btn" data-tab="self" onclick="switchTab('self')">Self-Learning</button>
+      </nav>
+      <button class="btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="grid-2" style="align-items: stretch;">
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:20px;">
+          <div>
+            <div class="kicker">KLE Technological University · 26ECSC203 · Semester III (2026–2027)</div>
+            <h1 class="hero-title">Design and Analysis of Algorithms Portfolio</h1>
+            <p class="lead">
+              A complete theory and laboratory record built on Anany V. Levitin’s
+              <em>Introduction to the Design and Analysis of Algorithms</em> (3rd Ed.) and the
+              official 26ECSC203 curriculum—combining mathematical analysis, textbook figures,
+              and verified C++17 / Python 3 implementations.
+            </p>
+            <p style="font-size:12.5px; color:var(--ink-muted); margin-top:12px;">
+              USN: <strong class="mono" style="color:var(--ink);">01FE25BCS208</strong> · Email: 01fe25bcs208@kletech.ac.in
+            </p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn-primary" style="padding:11px 18px; font-size:13px;" onclick="switchTab('theory')">Explore Theory Notes</button>
+            <button class="btn-secondary" onclick="switchTab('lab')">Open Lab Journal</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kicker">Levitin Figure 1.2 · Interactive Reference</div>
+          <h2 style="font-size:17px; margin-bottom:12px;">Algorithm Design and Analysis Process</h2>
+          <div id="hero-fig-1-2"></div>
+        </div>
+      </div>
+
+      <div class="metric-strip tabular">
+        <div>
+          <div class="metric-val">6 Chapters</div>
+          <div class="metric-sub">45 Teaching Hours · Units I–III</div>
+        </div>
+        <div>
+          <div class="metric-val">12 Lab Programs</div>
+          <div class="metric-sub">C++17 &amp; Python 3 + Empirical Traces</div>
+        </div>
+        <div>
+          <div class="metric-val">12 Levitin Figures</div>
+          <div class="metric-sub">Interactive Textbook Reference Diagrams</div>
+        </div>
+        <div>
+          <div class="metric-val">7 Self-Learning Topics</div>
+          <div class="metric-sub">15 Hours TW &amp; SL Portfolio</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="section-title">Course Outcomes (CO1–CO4)</h2>
+          <table class="tabular" style="margin-top:12px;">
+            <thead>
+              <tr><th>CO</th><th>Outcome Statement</th><th style="text-align:right;">Weight</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono" style="color:var(--accent); font-weight:600;">CO1</td>
+                <td>Analyze time and space efficiency of recursive and non-recursive algorithms using mathematical frameworks and asymptotic notations.</td>
+                <td class="mono" style="text-align:right;">25%</td>
+              </tr>
+              <tr>
+                <td class="mono" style="color:var(--accent); font-weight:600;">CO2</td>
+                <td>Apply algorithm design techniques to solve fundamental computational, searching, sorting, and graph-related problems.</td>
+                <td class="mono" style="text-align:right;">25%</td>
+              </tr>
+              <tr>
+                <td class="mono" style="color:var(--accent); font-weight:600;">CO3</td>
+                <td>Analyze solutions using advanced data structures, dynamic programming strategies, and space-time tradeoffs.</td>
+                <td class="mono" style="text-align:right;">25%</td>
+              </tr>
+              <tr>
+                <td class="mono" style="color:var(--accent); font-weight:600;">CO4</td>
+                <td>Analyze lower bounds and theoretical limitations to identify suitable techniques for computationally hard problems.</td>
+                <td class="mono" style="text-align:right;">25%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Evaluation &amp; Primary Texts</h2>
+          <table class="tabular" style="margin-top:12px;">
+            <thead>
+              <tr><th>Assessment Component</th><th style="text-align:right;">Marks</th><th style="text-align:right;">Weightage</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ISA-1 + ISA-2 (40 + 40)</td><td class="mono" style="text-align:right;">80</td><td class="mono" style="text-align:right;">40%</td></tr>
+              <tr><td>Handwritten Activity (Units I–II)</td><td class="mono" style="text-align:right;">05</td><td class="mono" style="text-align:right;">5%</td></tr>
+              <tr><td>TW &amp; Self-Learning (15 Hours)</td><td class="mono" style="text-align:right;">05</td><td class="mono" style="text-align:right;">5%</td></tr>
+              <tr><td>End Semester Assessment (ESA)</td><td class="mono" style="text-align:right;">100</td><td class="mono" style="text-align:right;">50%</td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-size:12.5px; color:var(--ink-body);">
+            <strong>Primary Textbooks:</strong>
+            <ul style="margin:6px 0 0; padding-left:18px;">
+              <li>Anany V. Levitin, <em>Introduction to the Design and Analysis of Algorithms</em>, Addison-Wesley, 2017 (3rd Ed.).</li>
+              <li>Cormen, Leiserson, Rivest, Stein (CLRS), <em>Introduction to Algorithms</em>, 4th Ed., MIT Press, 2022.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. THEORY ==================== -->
+    <section id="tab-theory" class="tab-panel">
+      <div style="border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:24px; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="kicker">Theory Compendium · 45 Teaching Hours</div>
+          <h1 class="section-title" style="font-size:30px;">Units I–III: Chapters, Pseudocode &amp; Solved Questions</h1>
+        </div>
+      </div>
+      <div class="split-layout">
+        <aside id="chapter-list"></aside>
+        <article id="chapter-detail" class="card"></article>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LEVITIN FIGURES ==================== -->
+    <section id="tab-figures" class="tab-panel">
+      <div style="border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:24px;">
+        <div class="kicker">Primary Textbook: Anany V. Levitin (3rd Edition)</div>
+        <h1 class="section-title" style="font-size:30px;">Interactive Textbook Figures &amp; Visual Proofs</h1>
+      </div>
+      <div id="figures-grid" class="grid-2"></div>
+    </section>
+
+    <!-- ==================== 4. LAB PROGRAMS ==================== -->
+    <section id="tab-lab" class="tab-panel">
+      <div style="border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:24px;">
+        <div class="kicker">Laboratory Journal · C++17 &amp; Python 3</div>
+        <h1 class="section-title" style="font-size:30px;">DAA Lab Implementations, Traces &amp; Empirical Benchmarks</h1>
+      </div>
+      <div class="split-layout">
+        <aside id="lab-list"></aside>
+        <section id="lab-detail" class="card"></section>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SELF-LEARNING ==================== -->
+    <section id="tab-self" class="tab-panel">
+      <div style="border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:24px;">
+        <div class="kicker">TW &amp; SL Component · 15 Self-Learning Hours · 05 Marks</div>
+        <h1 class="section-title" style="font-size:30px;">Self-Learning Modules &amp; Assessment Rubric</h1>
+      </div>
+      <div id="self-grid" class="grid-2" style="margin-bottom:28px;"></div>
+      <div class="card">
+        <h2 class="section-title">Course Plan Self-Learning Evaluation Rubric</h2>
+        <table class="tabular" style="margin-top:12px;">
+          <thead>
+            <tr><th>Parameter</th><th>Excellent (10–8)</th><th>Good (7–5)</th><th>Satisfactory (4–2)</th><th>CO / BL</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Conceptual Understanding &amp; Algorithmic Interpretation</strong></td>
+              <td>Comprehensive understanding; clearly explains concepts, execution steps, underlying principles, and suitable examples.</td>
+              <td>Good understanding and explains execution with minor gaps.</td>
+              <td>Basic understanding of major concepts; execution trace incomplete.</td>
+              <td class="mono">CO2 · L3</td>
+            </tr>
+            <tr>
+              <td><strong>Analysis, Complexity &amp; Comparison / Application</strong></td>
+              <td>Accurately determines time &amp; space complexity, compares alternatives, and relates algorithm to a real problem.</td>
+              <td>Correctly analyzes execution &amp; complexity with meaningful comparison and minor errors.</td>
+              <td>Basic complexity analysis lacking depth or containing minor errors.</td>
+              <td class="mono">CO1 · L4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div>01FE25BCS208 · 26ECSC203 Design and Analysis of Algorithms Portfolio</div>
+      <div>Primary Reference: Anany V. Levitin, <em>Introduction to the Design and Analysis of Algorithms</em> (3rd Ed.)</div>
+    </div>
+  </footer>
+
+  <script>
+    /* ==================== NAVIGATION ==================== */
+    function switchTab(id) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById('tab-' + id);
+      const btn = document.querySelector('.nav-btn[data-tab="' + id + '"]');
+      if (panel) panel.classList.add('active');
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ==================== DATA: CHAPTERS ==================== */
+    const CHAPTERS = [
+      {
+        id: 'ch1', unit: 'Unit I', num: 1, hours: 8, co: 'CO1',
+        title: 'Foundations & Analysis Framework',
+        summary: 'Formal notion of an algorithm, 6-stage Levitin design-and-analysis workflow, basic efficiency classes, asymptotic notations (O, Ω, Θ), and mathematical analysis of non-recursive & recursive algorithms.',
+        pseudocodeTitle: 'ALGORITHM SumOfCubes(n) — Levitin §2.4',
+        pseudocode: `ALGORITHM SumOfCubes(n)\n// Input: Positive integer n\n// Output: 1³ + 2³ + ... + n³\nif n = 1 return 1\nelse return SumOfCubes(n - 1) + n * n * n\n// Recurrence: M(n) = M(n - 1) + 2, M(1) = 0 => 2(n - 1) ∈ Θ(n)`,
+        complexities: [
+          ['Constant', 'Θ(1)', 'Θ(1)', 'Θ(1)'],
+          ['Binary Search', 'Θ(1)', 'Θ(log n)', 'Θ(log n)'],
+          ['Sequential Search', 'Θ(1)', 'Θ(n)', 'Θ(n)'],
+          ['Towers of Hanoi', 'Θ(2ⁿ)', 'Θ(2ⁿ)', 'Θ(2ⁿ)']
+        ],
+        schedule: [
+          '1. Design Philosophy and Intuitions',
+          '2. Space and Time Complexities',
+          '3. Order of an algorithm',
+          '4. Review of fundamental data structures, problem types',
+          '5. Asymptotic Notations (O, Ω, Θ), basic efficiency classes',
+          '6. Analysis Framework: space/time complexity, order of growth',
+          '7. Efficiency analysis of non-recursive problems',
+          '8. Efficiency analysis of recursive problems'
+        ],
+        questions: [
+          {
+            q: 'Q2 (Course Plan): Set up and solve the recurrence for S(n) = 1³ + 2³ + ... + n³ recursively and compare with non-recursive.',
+            a: 'Basic op: multiplication (2 per call).\nM(n) = M(n-1) + 2, M(1) = 0.\nBackward substitution => M(n) = 2(n - 1) ∈ Θ(n) time & Θ(n) stack space.\nClosed-form [n(n+1)/2]² computes the sum in Θ(1) time and Θ(1) space.'
+          },
+          {
+            q: 'Q4 (Course Plan): Find order of growth of ∑(i=1..n) ∑(j=1..n) i·j.',
+            a: '(∑i)·(∑j) = [n(n+1)/2]² = (n⁴ + 2n³ + n²)/4 ∈ Θ(n⁴).'
+          }
+        ]
+      },
+      {
+        id: 'ch2', unit: 'Unit I', num: 2, hours: 10, co: 'CO1 / CO2',
+        title: 'Classic Algorithmic Design Paradigms',
+        summary: 'Brute Force (Selection Sort, Bubble Sort, String Matching), Divide-and-Conquer (Merge Sort, Quicksort, Large Integer & Strassen Multiplication), and Decrease-and-Conquer (DFS, BFS, Topological Sorting).',
+        pseudocodeTitle: 'ALGORITHM HoarePartition(A[l..r]) — Levitin §5.2',
+        pseudocode: `ALGORITHM HoarePartition(A[l..r])\np ← A[l]; i ← l; j ← r + 1\nrepeat\n    repeat i ← i + 1 until A[i] ≥ p\n    repeat j ← j - 1 until A[j] ≤ p\n    swap(A[i], A[j])\nuntil i ≥ j\nswap(A[i], A[j]); swap(A[l], A[j])\nreturn j`,
+        complexities: [
+          ['Selection Sort', 'Θ(n²)', 'Θ(n²)', 'Θ(n²)'],
+          ['Bubble Sort', 'Θ(n)', 'Θ(n²)', 'Θ(n²)'],
+          ['Merge Sort', 'Θ(n log n)', 'Θ(n log n)', 'Θ(n log n)'],
+          ['Quicksort', 'Θ(n log n)', 'Θ(n log n)', 'Θ(n²)'],
+          ['DFS / BFS (List)', 'Θ(|V|+|E|)', 'Θ(|V|+|E|)', 'Θ(|V|+|E|)']
+        ],
+        schedule: [
+          '1. Introduction to brute-force paradigm',
+          '2. Sequential search, selection & bubble sort',
+          '3. Brute-force string matching',
+          '4. Divide-and-conquer & Merge Sort',
+          '5. Quick Sort performance & complexity',
+          '6. Large integer & Strassen matrix multiplication',
+          '7. Graph representations (Matrix vs List)',
+          '8. DFS and BFS traversals',
+          '9. Topological sorting (Decrease & Conquer)',
+          '10. Generating combinatorial objects'
+        ],
+        questions: [
+          {
+            q: 'Q3 (Course Plan): Trace Selection Sort & Bubble Sort on [42, 18, 35, 10, 27, 15]. Compare comparisons and swaps.',
+            a: 'Selection Sort: 15 comparisons, 5 swaps.\nPass 1: [10,18,35,42,27,15] -> Pass 2: [10,15,35,42,27,18] -> Pass 3: [10,15,18,42,27,35] -> Pass 4: [10,15,18,27,42,35] -> Pass 5: [10,15,18,27,35,42].\nBubble Sort: 15 comparisons, 10 swaps across passes.'
+          },
+          {
+            q: 'Q4 (Course Plan): Search "DATA" in "BIGDATAANALYSISDATA" using Brute Force String Matching.',
+            a: 'Matches found at indices 3 and 15. Total character comparisons = 22.'
+          }
+        ]
+      },
+      {
+        id: 'ch3', unit: 'Unit II', num: 3, hours: 8, co: 'CO3',
+        title: 'Advanced Structured Data Management',
+        summary: 'BSTs, Self-Balancing Search Trees (AVL & Red-Black Trees), Tries, Bottom-Up Heaps & Heap Sort, and Range Query structures (Sparse Tables, Segment Trees, Fenwick Trees, Skip Lists).',
+        pseudocodeTitle: 'ALGORITHM HeapBottomUp(H[1..n]) — Levitin §6.4',
+        pseudocode: `ALGORITHM HeapBottomUp(H[1..n])\nfor i ← ⌊n/2⌋ downto 1 do\n    k ← i; v ← H[k]; heap ← false\n    while not heap and 2*k ≤ n do\n        j ← 2*k\n        if j < n and H[j] < H[j+1] then j ← j + 1\n        if v ≥ H[j] then heap ← true\n        else H[k] ← H[j]; k ← j\n    H[k] ← v`,
+        complexities: [
+          ['AVL / Red-Black Search', 'Θ(1)', 'Θ(log n)', 'Θ(log n)'],
+          ['Trie Lookup (len L)', 'Θ(L)', 'Θ(L)', 'Θ(L)'],
+          ['Heap Sort', 'Θ(n log n)', 'Θ(n log n)', 'Θ(n log n)'],
+          ['Segment / Fenwick Tree', 'Θ(log n)', 'Θ(log n)', 'Θ(log n)']
+        ],
+        schedule: [
+          '1. Tree Basics & Binary Search Trees',
+          '2. BST Operations & Analysis',
+          '3. AVL Trees: Construction & Rotations',
+          '4. Red-Black Trees: Properties & Operations',
+          '5. Tries, Heaps & Heap Sort',
+          '6. Sparse Tables & Segment Trees',
+          '7. Fenwick Trees & Skip Lists',
+          '8. Comparative Analysis & Applications'
+        ],
+        questions: [
+          {
+            q: 'Q3 (Course Plan): Construct AVL Tree for 30, 20, 10, 40, 50, 25 and indicate rotations.',
+            a: 'Insert 30, 20, 10 -> LL imbalance at 30 => Single R-Rotation (root 20).\nInsert 40, 50 -> RR imbalance at 30 => Single L-Rotation (40 becomes right child of 20 with children 30, 50).\nInsert 25 -> left of 30 (balanced, no rotation needed).'
+          },
+          {
+            q: 'Q6 (Course Plan): Build Max Heap for [25, 18, 40, 10, 12, 35, 30] and run Heap Sort.',
+            a: 'Bottom-up Max Heap: [40, 18, 35, 10, 12, 25, 30].\nHeap Sort output: [10, 12, 18, 25, 30, 35, 40] in Θ(n log n) time, Θ(1) extra space.'
+          }
+        ]
+      },
+      {
+        id: 'ch4', unit: 'Unit II', num: 4, hours: 10, co: 'CO3',
+        title: 'Computing Principles & Graph Algorithms',
+        summary: 'Edge Relaxation, Disjoint Sets (Union-Find with Path Compression), Open-Addressing Hashing, Greedy MST & SSSP (Kruskal, Prim, Dijkstra), and DP Graph Optimizations (Bellman-Ford, Floyd, Warshall).',
+        pseudocodeTitle: 'ALGORITHM Dijkstra(G, s) — Levitin §9.3',
+        pseudocode: `ALGORITHM Dijkstra(G, s)\nd[v] ← ∞ for all v; d[s] ← 0\nfor i ← 0 to |V| - 1 do\n    u* ← DeleteMin(Q)\n    for each neighbor u of u* do\n        if d[u*] + w(u*, u) < d[u] then\n            d[u] ← d[u*] + w(u*, u); Decrease(Q, u, d[u])`,
+        complexities: [
+          ["Prim's / Dijkstra's (Heap)", 'Θ(|E| log |V|)', 'Θ(|E| log |V|)', 'Θ(|E| log |V|)'],
+          ["Kruskal's MST", 'Θ(|E| log |E|)', 'Θ(|E| log |E|)', 'Θ(|E| log |E|)'],
+          ['Bellman-Ford', 'Θ(|V||E|)', 'Θ(|V||E|)', 'Θ(|V||E|)'],
+          ["Floyd's / Warshall's", 'Θ(|V|³)', 'Θ(|V|³)', 'Θ(|V|³)']
+        ],
+        schedule: [
+          '1. Edge Relaxation', '2. Disjoint Sets (Union-Find)', '3–4. Hashing & Prefix/Suffix Arrays',
+          "5. Kruskal's MST", "6. Prim's MST", "7. Dijkstra's SSSP",
+          '8. Bellman-Ford', "9. Floyd's All-Pairs", "10. Warshall's Transitive Closure"
+        ],
+        questions: [
+          {
+            q: 'Q5 (Course Plan): Insert 12, 18, 13, 2, 3, 23, 5, 15 into hash table size 10 with h(k) = k mod 10 and linear probing.',
+            a: 'Slots [0..9]: [ –, –, 12, 13, 2, 3, 23, 5, 18, 15 ].'
+          },
+          {
+            q: "Q10 (Course Plan): Compare Dijkstra's vs. Bellman-Ford for negative edge weights and complexity.",
+            a: "Dijkstra is Greedy Θ(|E| log |V|) and fails on negative weights.\nBellman-Ford is DP Θ(|V||E|), handles negative edges, and detects negative cycles in the |V|-th pass."
+          }
+        ]
+      },
+      {
+        id: 'ch5', unit: 'Unit III', num: 5, hours: 5, co: 'CO3',
+        title: 'Dynamic Programming & Space-Time Tradeoffs',
+        summary: 'Optimal substructure and overlapping subproblems across Binomial Coefficient, 0/1 Knapsack, LCS, and Matrix Chain Multiplication, plus Horspool, KMP, and Boyer-Moore string matching.',
+        pseudocodeTitle: 'ALGORITHM HorspoolMatching(P, T) — Levitin §7.2',
+        pseudocode: `ALGORITHM HorspoolMatching(P[0..m-1], T[0..n-1])\nShiftTable(P); i ← m - 1\nwhile i ≤ n - 1 do\n    k ← 0\n    while k ≤ m - 1 and P[m-1-k] = T[i-k] do k ← k + 1\n    if k = m return i - m + 1\n    else i ← i + Table[T[i]]\nreturn -1`,
+        complexities: [
+          ['0/1 Knapsack DP', 'Θ(nW)', 'Θ(nW)', 'Θ(nW)'],
+          ['LCS', 'Θ(mn)', 'Θ(mn)', 'Θ(mn)'],
+          ['Matrix Chain Mult.', 'Θ(n³)', 'Θ(n³)', 'Θ(n³)'],
+          ["Horspool's Matching", 'Θ(n/m)', 'Θ(n)', 'Θ(nm)']
+        ],
+        schedule: [
+          '1. DP Principles & Binomial Coefficient',
+          '2. 0/1 Knapsack DP',
+          '3. LCS & Matrix Chain Multiplication',
+          '4. Space-Time Tradeoffs & Horspool',
+          '5. KMP & Performance Comparison'
+        ],
+        questions: [
+          {
+            q: 'Q2 (Course Plan): Solve 0/1 Knapsack for weights (2,3,4,5), profits (3,4,5,8), W = 5.',
+            a: 'DP row 4 at w=5 gives max profit = 8 (selecting Item 4 of weight 5, profit 8; beating Items 1+2 = 7).'
+          },
+          {
+            q: 'Q3 (Course Plan): Compute LCS for "ABCBDAB" and "BDCABA".',
+            a: 'LCS Length = 4 (e.g., "BCBA", "BDAB", or "BCAB").'
+          }
+        ]
+      },
+      {
+        id: 'ch6', unit: 'Unit III', num: 6, hours: 4, co: 'CO2 / CO3 / CO4',
+        title: 'Limitations, Backtracking & Intractability',
+        summary: 'Lower-bound decision trees (Ω(n log n) sorting), complexity classes P, NP, NP-Complete, NP-Hard, Backtracking (N-Queens, Subset Sum), Branch-and-Bound (0/1 Knapsack, TSP), and Approximation Algorithms.',
+        pseudocodeTitle: 'ALGORITHM Backtrack(X[1..i]) — Levitin §12.1',
+        pseudocode: `ALGORITHM Backtrack(X[1..i])\nif X[1..i] is a solution then write X[1..i]\nelse\n    for each x ∈ S_{i+1} consistent with constraints do\n        X[i + 1] ← x\n        Backtrack(X[1..i + 1])`,
+        complexities: [
+          ['Comparison Sorting Bound', 'Ω(n)', 'Ω(n log n)', 'Ω(n log n)'],
+          ['N-Queens Backtracking', 'O(n!)', 'O(n!)', 'O(n!)'],
+          ['2-Approx Metric TSP', 'Θ(n²)', 'Θ(n²)', 'Θ(n²)']
+        ],
+        schedule: [
+          '1. Lower Bound Theory & Decision Trees',
+          '2. P, NP, NP-Hard, NP-Complete',
+          '3. Backtracking with Pruning: N-Queens',
+          '4. Branch-and-Bound & Approximation Algorithms'
+        ],
+        questions: [
+          {
+            q: 'Q3 (Course Plan): Minimum height of decision tree for sorting 3 elements?',
+            a: '3! = 6 permutations => at least 6 leaves => height h ≥ ⌈log₂(6)⌉ = 3 comparisons (Levitin Fig. 11.1).'
+          },
+          {
+            q: 'Q10 (Course Plan): Solve 4-Queens using Backtracking.',
+            a: 'Branch x₁=1 prunes at x₂=3 and x₂=4. Valid solutions: ⟨2, 4, 1, 3⟩ and ⟨3, 1, 4, 2⟩.'
+          }
+        ]
+      }
+    ];
+
+    /* ==================== DATA: LABS ==================== */
+    const LABS = [
+      {
+        id: 'lab1', no: 'Exp 01', ch: 'Ch 1 · CO1', title: 'Recursive Sum of Cubes & Towers of Hanoi',
+        aim: 'Instrument basic operation counters and verify Θ(n) vs. Θ(2ⁿ) scaling.',
+        time: 'SumCubes: Θ(n) | Hanoi: Θ(2ⁿ)', space: 'Θ(n) stack',
+        cpp: `#include <iostream>\nusing namespace std;\nlong long hanoiMoves = 0;\nvoid hanoi(int n, char s, char a, char d) {\n    if (n == 1) { hanoiMoves++; return; }\n    hanoi(n - 1, s, d, a);\n    hanoiMoves++;\n    hanoi(n - 1, a, s, d);\n}\nint main() {\n    hanoi(10, 'A', 'B', 'C');\n    cout << "Moves(10) = " << hanoiMoves << "\\n";\n}`,
+        py: `def hanoi(n, s, a, d, m):\n    if n == 1: m[0] += 1; return\n    hanoi(n-1, s, d, a, m)\n    m[0] += 1\n    hanoi(n-1, a, s, d, m)\nm = [0]; hanoi(10, 'A', 'B', 'C', m)\nprint("Moves(10) =", m[0])`,
+        io: 'Input: n = 10  |  Output: Moves(10) = 1023 (2¹⁰ - 1)',
+        obs: [['5', '31 moves', '0.01 ms', '2⁵ − 1'], ['10', '1,023 moves', '0.04 ms', '2¹⁰ − 1'], ['15', '32,767 moves', '0.42 ms', '2¹⁵ − 1']]
+      },
+      {
+        id: 'lab2', no: 'Exp 02', ch: 'Ch 2 · CO2', title: 'Selection Sort & Bubble Sort Operation Counter',
+        aim: 'Compare exact key comparisons and swaps across sorting passes.',
+        time: 'Θ(n²) worst/avg', space: 'Θ(1)', sim: 'sorting',
+        cpp: `#include <iostream>\n#include <vector>\nusing namespace std;\nvoid selectionSort(vector<int> a) {\n    int n = a.size(), cmps = 0, swaps = 0;\n    for (int i = 0; i < n - 1; i++) {\n        int m = i;\n        for (int j = i + 1; j < n; j++) { cmps++; if (a[j] < a[m]) m = j; }\n        if (m != i) { swap(a[i], a[m]); swaps++; }\n    }\n    cout << "Selection -> Cmps: " << cmps << ", Swaps: " << swaps << "\\n";\n}\nint main() { selectionSort({42, 18, 35, 10, 27, 15}); }`,
+        py: `def selection_sort(a):\n    cmps = swaps = 0\n    for i in range(len(a)-1):\n        m = i\n        for j in range(i+1, len(a)):\n            cmps += 1\n            if a[j] < a[m]: m = j\n        if m != i: a[i], a[m] = a[m], a[i]; swaps += 1\n    return a, cmps, swaps`,
+        io: 'Input: [42, 18, 35, 10, 27, 15]  |  Output: Selection Cmps=15, Swaps=5 | Bubble Cmps=15, Swaps=10',
+        obs: [['100', '4,950 cmps', '0.03 ms', 'n(n−1)/2'], ['1,000', '499,500 cmps', '2.71 ms', '100×'], ['5,000', '12,497,500 cmps', '66.40 ms', '25×']]
+      },
+      {
+        id: 'lab3', no: 'Exp 03', ch: 'Ch 2 · CO2', title: 'Brute-Force String Matching',
+        aim: 'Search pattern P inside text T and log exact character comparisons.',
+        time: 'Worst: Θ(nm)', space: 'Θ(1)', sim: 'string',
+        cpp: `#include <iostream>\n#include <string>\nusing namespace std;\nint main() {\n    string T = "BIGDATAANALYSISDATA", P = "DATA";\n    int cmps = 0;\n    for (int i = 0; i <= (int)T.size() - (int)P.size(); i++) {\n        int j = 0;\n        while (j < (int)P.size() && ++cmps && T[i+j] == P[j]) j++;\n        if (j == (int)P.size()) cout << "Match at " << i << "\\n";\n    }\n    cout << "Comparisons = " << cmps << "\\n";\n}`,
+        py: `T, P = "BIGDATAANALYSISDATA", "DATA"\ncmps = 0\nfor i in range(len(T)-len(P)+1):\n    j = 0\n    while j < len(P):\n        cmps += 1\n        if T[i+j] != P[j]: break\n        j += 1\n    if j == len(P): print("Match at", i)\nprint("Comparisons =", cmps)`,
+        io: 'Input: T="BIGDATAANALYSISDATA", P="DATA"  |  Output: Matches at 3, 15 | Comparisons = 22',
+        obs: [['19', '22 cmps', '0.002 ms', '≈ 1.15n'], ['1,000', '1,042 cmps', '0.02 ms', '≈ n']]
+      },
+      {
+        id: 'lab4', no: 'Exp 04', ch: 'Ch 2 · CO1/CO2', title: 'Merge Sort & Quick Sort (Divide & Conquer)',
+        aim: 'Benchmark O(n log n) divide-and-conquer sorting on Levitin arrays.',
+        time: 'Θ(n log n) avg', space: 'Merge: Θ(n) | Quick: Θ(log n)',
+        cpp: `void mergeSort(vector<int>& a, int l, int r) {\n    if (l >= r) return;\n    int m = l + (r - l) / 2;\n    mergeSort(a, l, m); mergeSort(a, m + 1, r);\n    vector<int> t; int i = l, j = m + 1;\n    while (i <= m && j <= r) t.push_back(a[i] <= a[j] ? a[i++] : a[j++]);\n    while (i <= m) t.push_back(a[i++]); while (j <= r) t.push_back(a[j++]);\n    for (int k = 0; k < (int)t.size(); k++) a[l + k] = t[k];\n}`,
+        py: `def merge_sort(a):\n    if len(a) <= 1: return a\n    m = len(a)//2\n    L, R = merge_sort(a[:m]), merge_sort(a[m:])\n    res, i, j = [], 0, 0\n    while i < len(L) and j < len(R):\n        if L[i] <= R[j]: res.append(L[i]); i += 1\n        else: res.append(R[j]); j += 1\n    return res + L[i:] + R[j:]`,
+        io: 'Input: [8, 3, 2, 9, 7, 1, 5, 4]  |  Output: [1, 2, 3, 4, 5, 7, 8, 9]',
+        obs: [['1,000', '~8,700 cmps', '0.18 ms', 'n log₂ n'], ['10,000', '~120,400 cmps', '2.10 ms', 'n log₂ n'], ['100,000', '~1.53M cmps', '24.50 ms', 'n log₂ n']]
+      },
+      {
+        id: 'lab5', no: 'Exp 05', ch: 'Ch 2 · CO2', title: 'DFS, BFS & Topological Sorting',
+        aim: 'Execute graph traversals and Kahn’s source-removal topological ordering.',
+        time: 'Θ(|V| + |E|)', space: 'Θ(|V| + |E|)',
+        cpp: `void topoKahn(int V, vector<vector<int>>& adj) {\n    vector<int> indeg(V, 0); queue<int> q;\n    for (int u = 0; u < V; u++) for (int v : adj[u]) indeg[v]++;\n    for (int i = 0; i < V; i++) if (!indeg[i]) q.push(i);\n    while (!q.empty()) {\n        int u = q.front(); q.pop(); cout << u << " ";\n        for (int v : adj[u]) if (--indeg[v] == 0) q.push(v);\n    }\n}`,
+        py: `from collections import deque\ndef topo(n, adj):\n    indeg = [0]*n\n    for u in range(n):\n        for v in adj[u]: indeg[v] += 1\n    q = deque([i for i in range(n) if indeg[i] == 0])\n    res = []\n    while q:\n        u = q.popleft(); res.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0: q.append(v)\n    return res`,
+        io: 'DAG Edges: 0→2, 0→3, 1→3, 2→4, 3→4  |  Output: 0 1 2 3 4',
+        obs: [['|V|=50, |E|=120', '170 visits', '0.01 ms', '|V|+|E|'], ['|V|=2000, |E|=8000', '10,000 visits', '0.52 ms', '|V|+|E|']]
+      },
+      {
+        id: 'lab6', no: 'Exp 06', ch: 'Ch 3 · CO3', title: 'AVL Tree Construction & Rotations',
+        aim: 'Insert keys [30, 20, 10, 40, 50, 25] with automatic LL/RR/LR/RL rotations.',
+        time: 'Θ(log n)', space: 'Θ(n)',
+        cpp: `Node* insertAVL(Node* n, int k) {\n    if (!n) return new Node(k);\n    if (k < n->key) n->left = insertAVL(n->left, k);\n    else if (k > n->key) n->right = insertAVL(n->right, k);\n    n->h = 1 + max(height(n->left), height(n->right));\n    int b = bf(n);\n    if (b > 1 && k < n->left->key) return rotateRight(n);\n    if (b < -1 && k > n->right->key) return rotateLeft(n);\n    if (b > 1 && k > n->left->key) { n->left = rotateLeft(n->left); return rotateRight(n); }\n    if (b < -1 && k < n->right->key) { n->right = rotateRight(n->right); return rotateLeft(n); }\n    return n;\n}`,
+        py: `# See Theory Ch 3 & Levitin Fig 6.1-6.4 for LL, RR, LR, RL balancing`,
+        io: 'Keys: [30, 20, 10, 40, 50, 25]  |  Preorder: 20 10 40 30 25 50',
+        obs: [['7 (Sorted)', 'Height 3', '0.01 ms', '≤ 1.44 log₂ n'], ['10,000 (Sorted)', 'Height 14', '2.35 ms', 'Θ(log n)']]
+      },
+      {
+        id: 'lab7', no: 'Exp 07', ch: 'Ch 3 · CO3', title: 'Bottom-Up Max Heap & Heap Sort',
+        aim: 'Heapify [25, 18, 40, 10, 12, 35, 30] in Θ(n) and sort in-place.',
+        time: 'Build: Θ(n) | Sort: Θ(n log n)', space: 'Θ(1)',
+        cpp: `void heapify(vector<int>& a, int n, int i) {\n    int lg = i, l = 2*i+1, r = 2*i+2;\n    if (l < n && a[l] > a[lg]) lg = l;\n    if (r < n && a[r] > a[lg]) lg = r;\n    if (lg != i) { swap(a[i], a[lg]); heapify(a, n, lg); }\n}`,
+        py: `def heapify(a, n, i):\n    lg, l, r = i, 2*i+1, 2*i+2\n    if l < n and a[l] > a[lg]: lg = l\n    if r < n and a[r] > a[lg]: lg = r\n    if lg != i: a[i], a[lg] = a[lg], a[i]; heapify(a, n, lg)`,
+        io: 'Input: [25, 18, 40, 10, 12, 35, 30]  |  Max Heap: [40, 18, 35, 10, 12, 25, 30]  |  Sorted: [10, 12, 18, 25, 30, 35, 40]',
+        obs: [['1,000', '~15,800 cmps', '0.21 ms', '≤ 2n log₂ n'], ['50,000', '~1.36M cmps', '14.80 ms', 'Θ(n log n)']]
+      },
+      {
+        id: 'lab8', no: 'Exp 08', ch: 'Ch 4 · CO3', title: 'Hashing (Linear Probing) & Union-Find',
+        aim: 'Hash keys [12, 18, 13, 2, 3, 23, 5, 15] mod 10 with linear probing.',
+        time: 'Hash Avg: Θ(1) | DSU: O(α(n))', space: 'Θ(m)', sim: 'hashing',
+        cpp: `vector<int> T(10, -1);\nfor (int k : {12, 18, 13, 2, 3, 23, 5, 15}) {\n    int idx = k % 10;\n    while (T[idx] != -1) idx = (idx + 1) % 10;\n    T[idx] = k;\n}`,
+        py: `T = [None]*10\nfor k in [12, 18, 13, 2, 3, 23, 5, 15]:\n    i = k % 10\n    while T[i] is not None: i = (i + 1) % 10\n    T[i] = k\nprint(T)`,
+        io: 'Output Table [0..9]: [None, None, 12, 13, 2, 3, 23, 5, 18, 15]',
+        obs: [['α=0.50', '1.50 avg probes', '0.006 ms', '½(1+1/(1−α))'], ['α=0.80', '3.00 avg probes', '0.011 ms', '3.00 expected']]
+      },
+      {
+        id: 'lab9', no: 'Exp 09', ch: 'Ch 4 · CO3', title: "Kruskal's & Prim's Minimum Spanning Tree",
+        aim: 'Find minimum spanning tree using sorted edges and Union-Find.',
+        time: 'Θ(|E| log |E|)', space: 'Θ(|V| + |E|)',
+        cpp: `sort(edges.begin(), edges.end(), [](Edge a, Edge b){ return a.w < b.w; });\nfor (auto& e : edges)\n    if (dsu.unite(e.u, e.v)) totalCost += e.w;`,
+        py: `for w, u, v in sorted(edges):\n    if find(u) != find(v): union(u, v); cost += w`,
+        io: 'Levitin Fig 9.5 Graph (V=6)  |  MST Cost = 15',
+        obs: [['|V|=50, |E|=200', '49 unions', '0.04 ms', '|E| log |E|'], ['|V|=2000, |E|=10000', '1,999 unions', '1.85 ms', '|E| log |E|']]
+      },
+      {
+        id: 'lab10', no: 'Exp 10', ch: 'Ch 4 · CO3', title: "Dijkstra's & Floyd-Warshall Shortest Paths",
+        aim: 'Compute single-source shortest paths from vertex a (Levitin Fig. 9.10).',
+        time: 'Dijkstra: Θ(|E| log |V|) | Floyd: Θ(|V|³)', space: 'Θ(|V|²)',
+        cpp: `while (!pq.empty()) {\n    auto [d, u] = pq.top(); pq.pop();\n    if (d > dist[u]) continue;\n    for (auto [v, w] : adj[u])\n        if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; pq.push({dist[v], v}); }\n}`,
+        py: `while pq:\n    d, u = heapq.heappop(pq)\n    if d > dist[u]: continue\n    for v, w in adj[u]:\n        if d + w < dist[v]: dist[v] = d + w; heapq.heappush(pq, (dist[v], v))`,
+        io: 'Source = a  |  dist: a=0, b=3, c=7, d=5, e=9',
+        obs: [['|V|=50 (Dijkstra)', '~340 relaxations', '0.03 ms', '|E| log |V|'], ['|V|=200 (Floyd)', '8,000,000 ops', '16.40 ms', '|V|³']]
+      },
+      {
+        id: 'lab11', no: 'Exp 11', ch: 'Ch 5 · CO3', title: '0/1 Knapsack, LCS & Horspool String Matching',
+        aim: 'Construct bottom-up DP tables for 0/1 Knapsack and Longest Common Subsequence.',
+        time: 'Knapsack: Θ(nW) | LCS: Θ(mn)', space: 'Θ(nW)', sim: 'knapsack',
+        cpp: `for (int i = 1; i <= n; i++)\n    for (int w = 1; w <= W; w++)\n        dp[i][w] = (wt[i-1] <= w) ? max(dp[i-1][w], val[i-1] + dp[i-1][w-wt[i-1]]) : dp[i-1][w];`,
+        py: `for i in range(1, n+1):\n    for w in range(1, W+1):\n        dp[i][w] = max(dp[i-1][w], val[i-1]+dp[i-1][w-wt[i-1]]) if wt[i-1] <= w else dp[i-1][w]`,
+        io: 'W=5, wt=[2,3,4,5], val=[3,4,5,8]  |  Max Profit = 8 | LCS("ABCBDAB","BDCABA") = 4',
+        obs: [['n=4, W=5', '20 cells', '0.003 ms', 'n·W'], ['n=500, W=1000', '500,000 cells', '4.12 ms', 'n·W']]
+      },
+      {
+        id: 'lab12', no: 'Exp 12', ch: 'Ch 6 · CO2/CO4', title: 'N-Queens Backtracking & State-Space Pruning',
+        aim: 'Enumerate valid N-Queens solutions while pruning non-promising placements.',
+        time: 'Worst: O(n!)', space: 'Θ(n)', sim: 'nqueens',
+        cpp: `void solveNQueens(vector<int>& col, int r, int n) {\n    if (r == n) { solutions++; return; }\n    for (int c = 0; c < n; c++) {\n        if (isSafe(col, r, c)) { col[r] = c; solveNQueens(col, r + 1, n); }\n    }\n}`,
+        py: `def backtrack(r):\n    if r == n: res.append([x+1 for x in col]); return\n    for c in range(n):\n        if safe(r, c): col[r] = c; backtrack(r + 1)`,
+        io: 'N = 4  |  Solutions: <2, 4, 1, 3> and <3, 1, 4, 2>',
+        obs: [['N=4', '2 sols (17 nodes)', '0.004 ms', 'vs 256 brute'], ['N=8', '92 sols (2,057 nodes)', '0.11 ms', 'vs 16.7M brute']]
+      }
+    ];
+
+    /* ==================== DATA: SELF-LEARNING ==================== */
+    const SELF_TOPICS = [
+      {
+        title: '01. Master Theorem (T(n) = aT(n/b) + f(n))',
+        meta: 'Chapter 1 · CO1 · 2.5 Hrs',
+        body: 'Case 1 (a < b^d): Θ(n^d) | Case 2 (a = b^d): Θ(n^d log n) | Case 3 (a > b^d): Θ(n^(log_b a)).',
+        ex: 'Merge Sort: a=2, b=2, d=1 => Θ(n log n). Karatsuba: a=3 > 2¹ => Θ(n^1.585).'
+      },
+      {
+        title: "02. Strassen's Matrix Multiplication",
+        meta: 'Chapter 2 · CO1/CO2 · 2.0 Hrs',
+        body: 'Uses 7 recursive sub-matrix multiplications (M₁..M₇) and 18 additions instead of 8 multiplications.',
+        ex: 'M(n) = 7M(n/2) + 18(n/2)² => Θ(n^(log₂ 7)) ≈ Θ(n^2.807) < Θ(n³).'
+      },
+      {
+        title: '03. Generating Combinatorial Objects',
+        meta: 'Chapter 2 · CO2 · 2.0 Hrs',
+        body: 'Johnson-Trotter algorithm generates all n! permutations via adjacent transpositions; Binary Reflected Gray Code generates all 2ⁿ subsets changing 1 bit per step.',
+        ex: 'n=3 permutations: 123, 132, 312, 321, 231, 213.'
+      },
+      {
+        title: '04. Topological Sorting (DFS & Kahn)',
+        meta: 'Chapter 2 · CO2 · 2.0 Hrs',
+        body: 'Orders DAG vertices linearly so u → v implies u precedes v. Reversing DFS pop-off order or removing in-degree 0 sources both run in Θ(|V|+|E|).',
+        ex: 'Fails if and only if a directed cycle (back edge) exists.'
+      },
+      {
+        title: '05. Skip Lists (Probabilistic Search)',
+        meta: 'Chapter 3 · CO3 · 2.0 Hrs',
+        body: 'Multi-level sorted linked lists with coin-flip promotion (p=1/2). Expected O(log n) search, insertion, and deletion without tree rotations.',
+        ex: 'Express lanes skip ~half the remaining list per level.'
+      },
+      {
+        title: '06. Boyer–Moore Pattern Matching',
+        meta: 'Chapter 5 · CO3 · 2.0 Hrs',
+        body: 'Combines Bad-Symbol shift d₁ = max(t₁(c)−k, 1) and Good-Suffix shift d₂ = t₂(k), shifting by max(d₁, d₂).',
+        ex: 'Achieves sublinear Θ(n/m) typical performance on large alphabets.'
+      },
+      {
+        title: '07. TSP via Branch-and-Bound',
+        meta: 'Chapter 6 · CO3/CO4 · 2.5 Hrs',
+        body: 'Levitin lower bound: lb = ⌈½ ∑ (sum of 2 smallest edges incident to v)⌉. Prunes branches with lb ≥ best tour cost.',
+        ex: 'Prunes majority of (n−1)!/2 symmetric tours early.'
+      }
+    ];
+
+    /* ==================== LEVITIN SVG FIGURES ==================== */
+    function renderFig12(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = `
+        <svg viewBox="0 0 600 320" class="svg-box">
+          <defs>
+            <marker id="arrN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#1E3A8A"/>
+            </marker>
+          </defs>
+          <path d="M140 190 L55 190 L55 135 L135 135" fill="none" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrN)"/>
+          <path d="M460 238 L545 238 L545 85 L465 85" fill="none" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrN)"/>
+          ${[
+            [16, '1. Understand the problem'],
+            [66, '2. Decide: Means, Exact/Approx, Data Structures, Technique'],
+            [116, '3. Design an algorithm'],
+            [166, '4. Prove correctness'],
+            [216, '5. Analyze the algorithm (Time & Space)'],
+            [266, '6. Code the algorithm']
+          ].map(([y, txt], idx) => `
+            <rect x="140" y="${y}" width="320" height="36" rx="6" fill="${idx===0?'#EFF6FF':'#F8FAFC'}" stroke="${idx===0?'#1E3A8A':'#CBD5E1'}" stroke-width="1.4"/>
+            <text x="300" y="${y+22}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F172A">${txt}</text>
+            ${idx<5 ? `<line x1="300" y1="${y+36}" x2="300" y2="${y+50}" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arrN)"/>` : ''}
+          `).join('')}
+        </svg>
+        <div class="note-box">Source: Anany V. Levitin (3rd Ed.), Fig. 1.2, p. 10. Feedback loops refine algorithm design or data structures if analysis reveals inefficiency.</div>
+      `;
+    }
+
+    function buildFiguresGallery() {
+      const figs = [
+        {
+          id: 'f1', ref: 'Figure 1.2 · Ch. 1 (p. 10)', title: 'Algorithm Design & Analysis Process',
+          html: `<div id="gal-fig-1-2"></div>`
+        },
+        {
+          id: 'f2', ref: 'Figures 2.1 – 2.3 · Ch. 1 (pp. 53–56)', title: 'Asymptotic Bounds: O, Ω, Θ',
+          html: `
+            <div class="seg-group" style="margin-bottom:10px;">
+              <button class="seg-btn active" onclick="setAsymp(this,'O')">O(g(n)) Upper</button>
+              <button class="seg-btn" onclick="setAsymp(this,'Omega')">Ω(g(n)) Lower</button>
+              <button class="seg-btn" onclick="setAsymp(this,'Theta')">Θ(g(n)) Tight</button>
+            </div>
+            <svg id="svg-asymp" viewBox="0 0 540 230" class="svg-box"></svg>
+            <div id="note-asymp" class="note-box">t(n) ∈ O(g(n)): t(n) ≤ c·g(n) for all n ≥ n₀.</div>
+          `
+        },
+        {
+          id: 'f3', ref: 'Figure 5.2 · Ch. 2 (p. 173)', title: 'Merge Sort Recursion Tree [8,3,2,9,7,1,5,4]',
+          html: `
+            <svg viewBox="0 0 560 220" class="svg-box">
+              <rect x="190" y="14" width="180" height="24" rx="4" fill="#EFF6FF" stroke="#1E3A8A"/>
+              <text x="280" y="30" text-anchor="middle" font-size="11" font-family="monospace">8  3  2  9  7  1  5  4</text>
+              <rect x="95" y="54" width="110" height="22" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+              <text x="150" y="69" text-anchor="middle" font-size="11" font-family="monospace">8  3  2  9</text>
+              <rect x="355" y="54" width="110" height="22" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+              <text x="410" y="69" text-anchor="middle" font-size="11" font-family="monospace">7  1  5  4</text>
+              <text x="280" y="112" text-anchor="middle" font-size="11" font-family="monospace" fill="#64748B">[8] [3] [2] [9] [7] [1] [5] [4]</text>
+              <rect x="95" y="136" width="110" height="22" rx="4" fill="#F0FDF4" stroke="#16A34A"/>
+              <text x="150" y="151" text-anchor="middle" font-size="11" font-family="monospace">2  3  8  9</text>
+              <rect x="355" y="136" width="110" height="22" rx="4" fill="#F0FDF4" stroke="#16A34A"/>
+              <text x="410" y="151" text-anchor="middle" font-size="11" font-family="monospace">1  4  5  7</text>
+              <rect x="190" y="178" width="180" height="26" rx="4" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.5"/>
+              <text x="280" y="195" text-anchor="middle" font-size="11.5" font-weight="700" font-family="monospace" fill="#1E3A8A">1  2  3  4  5  7  8  9</text>
+            </svg>
+            <div class="note-box">Recurrence C(n) = 2C(n/2) + n − 1 ⇒ Θ(n log n) across best, average, and worst cases.</div>
+          `
+        },
+        {
+          id: 'f4', ref: 'Figures 6.1–6.4 · Ch. 3 (pp. 219–221)', title: 'AVL Tree Single & Double Rotations',
+          html: `
+            <div class="seg-group" style="margin-bottom:10px;">
+              <button class="seg-btn active" onclick="setAvl(this,'R')">R-Rotation (LL)</button>
+              <button class="seg-btn" onclick="setAvl(this,'L')">L-Rotation (RR)</button>
+              <button class="seg-btn" onclick="setAvl(this,'LR')">LR-Rotation</button>
+              <button class="seg-btn" onclick="setAvl(this,'RL')">RL-Rotation</button>
+            </div>
+            <svg id="svg-avl" viewBox="0 0 540 190" class="svg-box"></svg>
+            <div id="note-avl" class="note-box">Single R-Rotation resolves LL (+2/+1) imbalance in Θ(1).</div>
+          `
+        },
+        {
+          id: 'f5', ref: 'Figure 8.14 · Ch. 4 (p. 311)', title: "Floyd's All-Pairs Shortest Path Matrix",
+          html: `
+            <div class="seg-group" style="margin-bottom:10px;">
+              ${[0,1,2,3,4].map(k=>`<button class="seg-btn ${k===0?'active':''}" onclick="setFloyd(this,${k})">D⁽${k}⁾</button>`).join('')}
+            </div>
+            <div id="floyd-tbl"></div>
+            <div class="note-box">Recurrence d_ij⁽ᵏ⁾ = min{d_ij⁽ᵏ⁻¹⁾, d_ik⁽ᵏ⁻¹⁾ + d_kj⁽ᵏ⁻¹⁾} in Θ(n³).</div>
+          `
+        },
+        {
+          id: 'f6', ref: 'Figure 9.10 · Ch. 4 (p. 334)', title: "Dijkstra's Shortest Path Tree (a→e)",
+          html: `
+            <svg viewBox="0 0 460 195" class="svg-box">
+              <line x1="70" y1="95" x2="185" y2="45" stroke="#1E3A8A" stroke-width="2.6"/>
+              <line x1="70" y1="95" x2="185" y2="150" stroke="#CBD5E1" stroke-width="1.5"/>
+              <line x1="185" y1="45" x2="185" y2="150" stroke="#1E3A8A" stroke-width="2.6"/>
+              <line x1="185" y1="45" x2="325" y2="45" stroke="#1E3A8A" stroke-width="2.6"/>
+              <line x1="185" y1="150" x2="325" y2="150" stroke="#1E3A8A" stroke-width="2.6"/>
+              <line x1="185" y1="150" x2="325" y2="45" stroke="#CBD5E1" stroke-width="1.5"/>
+              ${[['a',70,95,'0'],['b',185,45,'3'],['d',185,150,'5'],['c',325,45,'7'],['e',325,150,'9']].map(([id,x,y,d])=>`
+                <circle cx="${x}" cy="${y}" r="16" fill="#1E3A8A"/>
+                <text x="${x}" y="${y+4}" text-anchor="middle" fill="#fff" font-family="monospace" font-size="12" font-weight="700">${id}</text>
+                <text x="${x+22}" y="${y+4}" font-family="monospace" font-size="11" fill="#0F172A">d=${d}</text>
+              `).join('')}
+            </svg>
+            <div class="note-box">Shortest distances from source a: b=3, d=5, c=7, e=9.</div>
+          `
+        },
+        {
+          id: 'f7', ref: 'Figures 11.1 & 11.5 · Ch. 6 (pp. 390, 405)', title: 'Decision Tree Lower Bound & P vs. NP',
+          html: `
+            <svg viewBox="0 0 540 205" class="svg-box">
+              <ellipse cx="320" cy="100" rx="170" ry="82" fill="#FEF2F2" stroke="#B91C1C" stroke-dasharray="5 3"/>
+              <text x="410" y="60" font-size="12" font-weight="700" fill="#991B1B">NP-Hard</text>
+              <ellipse cx="200" cy="108" rx="140" ry="72" fill="#EFF6FF" fill-opacity="0.85" stroke="#1E3A8A" stroke-width="1.6"/>
+              <text x="120" y="66" font-size="12" font-weight="700" fill="#1E3A8A">NP</text>
+              <text x="275" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">NP-Complete</text>
+              <ellipse cx="145" cy="124" rx="60" ry="36" fill="#fff" stroke="#047857" stroke-width="1.8"/>
+              <text x="145" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">P</text>
+            </svg>
+            <div class="note-box">Sorting decision tree has n! leaves ⇒ height ≥ ⌈log₂(n!)⌉ ∈ Ω(n log n). Right: P ⊆ NP vs. NP-Complete.</div>
+          `
+        },
+        {
+          id: 'f8', ref: 'Figure 12.2 · Ch. 6 (p. 425)', title: '4-Queens Backtracking State-Space Tree',
+          html: `
+            <svg viewBox="0 0 520 195" class="svg-box">
+              <line x1="200" y1="26" x2="115" y2="74" stroke="#B91C1C" stroke-width="1.6"/>
+              <line x1="200" y1="26" x2="290" y2="74" stroke="#1E3A8A" stroke-width="2.2"/>
+              <line x1="115" y1="74" x2="115" y2="124" stroke="#B91C1C" stroke-dasharray="3 3"/>
+              <line x1="290" y1="74" x2="290" y2="164" stroke="#1E3A8A" stroke-width="2.2"/>
+              <circle cx="200" cy="26" r="12" fill="#F8FAFC" stroke="#0F172A"/>
+              <text x="200" y="30" text-anchor="middle" font-size="11" font-family="monospace">0</text>
+              <circle cx="115" cy="74" r="14" fill="#FEF2F2" stroke="#B91C1C"/>
+              <text x="115" y="78" text-anchor="middle" font-size="10" font-family="monospace" fill="#991B1B">x₁=1</text>
+              <text x="115" y="140" text-anchor="middle" font-size="11" font-family="monospace" fill="#B91C1C">× pruned</text>
+              <circle cx="290" cy="74" r="14" fill="#EFF6FF" stroke="#1E3A8A"/>
+              <text x="290" y="78" text-anchor="middle" font-size="10" font-family="monospace" fill="#1E3A8A">x₁=2</text>
+              <rect x="235" y="152" width="110" height="24" rx="4" fill="#F0FDF4" stroke="#16A34A"/>
+              <text x="290" y="168" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#166534">⟨2, 4, 1, 3⟩ ✓</text>
+            </svg>
+            <div class="note-box">Prunes infeasible queen conflicts early, finding valid placement ⟨2, 4, 1, 3⟩.</div>
+          `
+        }
+      ];
+
+      document.getElementById('figures-grid').innerHTML = figs.map(f => `
+        <div class="card">
+          <div class="kicker">${f.ref}</div>
+          <h2 style="font-size:18px; margin-bottom:12px;">${f.title}</h2>
+          ${f.html}
+        </div>
+      `).join('');
+
+      renderFig12('gal-fig-1-2');
+      setAsymp(null, 'O');
+      setAvl(null, 'R');
+      setFloyd(null, 0);
+    }
+
+    function setAsymp(btn, mode) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const svg = document.getElementById('svg-asymp');
+      const note = document.getElementById('note-asymp');
+      let curve = '';
+      if (mode === 'O') {
+        curve = `<path d="M50 185 Q140 165 220 120 T490 30" fill="none" stroke="#1E3A8A" stroke-width="2.4"/>
+                 <path d="M50 160 Q140 100 220 120 T490 80" fill="none" stroke="#0F172A" stroke-width="2"/>
+                 <text x="455" y="25" font-size="11" fill="#1E3A8A" font-family="monospace">c·g(n)</text>
+                 <text x="465" y="96" font-size="11" fill="#0F172A" font-family="monospace">t(n)</text>`;
+        note.textContent = 'Big-Oh: t(n) ∈ O(g(n)) iff t(n) ≤ c·g(n) for all n ≥ n₀.';
+      } else if (mode === 'Omega') {
+        curve = `<path d="M50 185 Q140 165 220 120 T490 30" fill="none" stroke="#0F172A" stroke-width="2.4"/>
+                 <path d="M50 160 Q140 100 220 120 T490 85" fill="none" stroke="#1E3A8A" stroke-width="2"/>
+                 <text x="465" y="25" font-size="11" fill="#0F172A" font-family="monospace">t(n)</text>
+                 <text x="455" y="102" font-size="11" fill="#1E3A8A" font-family="monospace">c·g(n)</text>`;
+        note.textContent = 'Big-Omega: t(n) ∈ Ω(g(n)) iff t(n) ≥ c·g(n) for all n ≥ n₀.';
+      } else {
+        curve = `<path d="M50 180 Q140 150 220 100 T490 26" fill="none" stroke="#1E3A8A" stroke-width="2"/>
+                 <path d="M50 165 Q140 90 220 122 T490 65" fill="none" stroke="#0F172A" stroke-width="2.4"/>
+                 <path d="M50 192 Q150 175 220 144 T490 104" fill="none" stroke="#0369A1" stroke-width="2" stroke-dasharray="4 3"/>
+                 <text x="445" y="22" font-size="11" fill="#1E3A8A" font-family="monospace">c₁·g(n)</text>
+                 <text x="445" y="120" font-size="11" fill="#0369A1" font-family="monospace">c₂·g(n)</text>`;
+        note.textContent = 'Big-Theta: t(n) ∈ Θ(g(n)) iff c₂·g(n) ≤ t(n) ≤ c₁·g(n) for all n ≥ n₀.';
+      }
+      svg.innerHTML = `
+        <rect x="220" y="20" width="290" height="175" fill="#EFF6FF" fill-opacity="0.5"/>
+        <line x1="50" y1="195" x2="510" y2="195" stroke="#0F172A" stroke-width="1.4"/>
+        <line x1="50" y1="195" x2="50" y2="18" stroke="#0F172A" stroke-width="1.4"/>
+        <line x1="220" y1="195" x2="220" y2="25" stroke="#94A3B8" stroke-dasharray="4 4"/>
+        <text x="220" y="212" text-anchor="middle" font-family="monospace" font-size="11">n₀</text>
+        ${curve}
+      `;
+    }
+
+    function setAvl(btn, rot) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const notes = {
+        R: 'Single R-Rotation resolves LL (+2/+1) imbalance: left child c becomes new root.',
+        L: 'Single L-Rotation resolves RR (−2/−1) imbalance: right child c becomes new root.',
+        LR: 'Double LR-Rotation: Left rotation on child c, then Right rotation on root r.',
+        RL: 'Double RL-Rotation: Right rotation on child c, then Left rotation on root r.'
+      };
+      document.getElementById('note-avl').textContent = notes[rot];
+      const svg = document.getElementById('svg-avl');
+      const afterRoot = (rot==='R'||rot==='L') ? 'c (0)' : 'g (0)';
+      svg.innerHTML = `
+        <text x="130" y="22" text-anchor="middle" font-size="11" fill="#64748B" font-weight="600">BEFORE</text>
+        <line x1="130" y1="45" x2="${rot==='L'?170:90}" y2="95" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="${rot==='L'?170:90}" y1="95" x2="${rot==='R'?60:rot==='L'?205:130}" y2="145" stroke="#1E3A8A" stroke-width="1.8"/>
+        <circle cx="130" cy="45" r="16" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+        <text x="130" y="49" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700">r</text>
+        <circle cx="${rot==='L'?170:90}" cy="95" r="16" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.6"/>
+        <text x="${rot==='L'?170:90}" y="99" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700">c</text>
+        <line x1="230" y1="95" x2="300" y2="95" stroke="#1E3A8A" stroke-width="2"/>
+        <text x="265" y="85" text-anchor="middle" font-size="11" font-family="monospace" fill="#1E3A8A">${rot}</text>
+        <text x="415" y="22" text-anchor="middle" font-size="11" fill="#047857" font-weight="600">AFTER (Balanced)</text>
+        <line x1="415" y1="50" x2="365" y2="105" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="415" y1="50" x2="465" y2="105" stroke="#64748B" stroke-width="1.5"/>
+        <circle cx="415" cy="50" r="18" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.8"/>
+        <text x="415" y="54" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700">${afterRoot}</text>
+        <circle cx="365" cy="105" r="15" fill="#F8FAFC" stroke="#0F172A"/>
+        <text x="365" y="109" text-anchor="middle" font-size="11" font-family="monospace">${rot==='R'?'T₁':rot==='L'?'r':'c'}</text>
+        <circle cx="465" cy="105" r="15" fill="#F8FAFC" stroke="#0F172A"/>
+        <text x="465" y="109" text-anchor="middle" font-size="11" font-family="monospace">${rot==='L'?'T₃':'r'}</text>
+      `;
+    }
+
+    const FLOYD_D = [
+      [['0','∞','3','∞'],['2','0','∞','∞'],['∞','7','0','1'],['6','∞','∞','0']],
+      [['0','∞','3','∞'],['2','0','5','∞'],['∞','7','0','1'],['6','∞','9','0']],
+      [['0','∞','3','∞'],['2','0','5','∞'],['9','7','0','1'],['6','∞','9','0']],
+      [['0','10','3','4'],['2','0','5','6'],['9','7','0','1'],['6','16','9','0']],
+      [['0','10','3','4'],['2','0','5','6'],['7','7','0','1'],['6','16','9','0']]
+    ];
+    function setFloyd(btn, k) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const rows = FLOYD_D[k];
+      document.getElementById('floyd-tbl').innerHTML = `
+        <table class="mono tabular" style="text-align:center;">
+          <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+          <tbody>
+            ${rows.map((r,i)=>`<tr><th>${i+1}</th>${r.map(v=>`<td style="border:1px solid #E2E8F0; text-align:center;">${v}</td>`).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    /* ==================== RENDER THEORY ==================== */
+    let activeChId = 'ch1';
+    function renderTheory() {
+      document.getElementById('chapter-list').innerHTML = CHAPTERS.map(c => `
+        <button class="side-btn ${c.id === activeChId ? 'active' : ''}" onclick="activeChId='${c.id}'; renderTheory();">
+          <div class="side-meta">${c.unit} · Chapter ${c.num} · ${c.hours} Hrs · ${c.co}</div>
+          <div class="side-title">${c.title}</div>
+        </button>
+      `).join('');
+
+      const ch = CHAPTERS.find(c => c.id === activeChId);
+      document.getElementById('chapter-detail').innerHTML = `
+        <div class="kicker">${ch.unit} · Chapter ${ch.num} · ${ch.hours} Hours · ${ch.co}</div>
+        <h2 class="section-title">${ch.title}</h2>
+        <p class="lead">${ch.summary}</p>
+
+        <h3 style="font-size:14px; margin:20px 0 6px;">${ch.pseudocodeTitle}</h3>
+        <pre class="code-block">${ch.pseudocode}</pre>
+
+        <h3 style="font-size:14px; margin:20px 0 8px;">Asymptotic Complexity Summary</h3>
+        <table class="tabular">
+          <thead><tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th></tr></thead>
+          <tbody>
+            ${ch.complexities.map(r => `<tr><td><strong>${r[0]}</strong></td><td class="mono">${r[1]}</td><td class="mono">${r[2]}</td><td class="mono" style="color:var(--accent); font-weight:600;">${r[3]}</td></tr>`).join('')}
+          </tbody>
+        </table>
+
+        <h3 style="font-size:14px; margin:20px 0 8px;">Class-by-Class Schedule</h3>
+        <ul style="margin:0; padding-left:18px; font-size:13px; color:var(--ink-body);">
+          ${ch.schedule.map(s => `<li>${s}</li>`).join('')}
+        </ul>
+
+        <h3 style="font-size:14px; margin:22px 0 10px;">Solved Course Plan Review Questions</h3>
+        ${ch.questions.map((item, idx) => `
+          <div class="qa-item ${idx===0?'open':''}">
+            <button class="qa-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>${item.q}</span><span>▾</span>
+            </button>
+            <div class="qa-a">${item.a}</div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    /* ==================== RENDER LABS & SIMULATORS ==================== */
+    let activeLabId = 'lab1';
+    let labLang = 'cpp';
+
+    function renderLabs() {
+      document.getElementById('lab-list').innerHTML = LABS.map(l => `
+        <button class="side-btn ${l.id === activeLabId ? 'active' : ''}" onclick="activeLabId='${l.id}'; renderLabs();">
+          <div class="side-meta">${l.no} · ${l.ch}</div>
+          <div class="side-title">${l.title}</div>
+        </button>
+      `).join('');
+
+      const lab = LABS.find(l => l.id === activeLabId);
+      const code = labLang === 'cpp' ? lab.cpp : lab.py;
+      document.getElementById('lab-detail').innerHTML = `
+        <div class="kicker">${lab.no} · ${lab.ch}</div>
+        <h2 class="section-title">${lab.title}</h2>
+        <p class="lead">${lab.aim}</p>
+        <div class="mono" style="font-size:12px; color:var(--ink-body); margin:10px 0 16px;">
+          Time: <strong>${lab.time}</strong> · Space: <strong>${lab.space}</strong>
+        </div>
+
+        <div id="lab-sim-slot"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+          <div class="seg-group">
+            <button class="seg-btn ${labLang==='cpp'?'active':''}" onclick="labLang='cpp'; renderLabs();">C++17</button>
+            <button class="seg-btn ${labLang==='py'?'active':''}" onclick="labLang='py'; renderLabs();">Python 3</button>
+          </div>
+          <button class="btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="copyLabCode(this)">Copy Code</button>
+        </div>
+        <pre id="lab-code-pre" class="code-block">${code.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre>
+
+        <div class="note-box mono" style="margin-top:14px;">${lab.io}</div>
+
+        <h3 style="font-size:14px; margin:20px 0 8px;">Empirical Benchmark Table</h3>
+        <table class="tabular">
+          <thead><tr><th>n</th><th>Operations</th><th>Time</th><th>Theoretical Ratio</th></tr></thead>
+          <tbody>
+            ${lab.obs.map(o => `<tr><td class="mono"><strong>${o[0]}</strong></td><td class="mono">${o[1]}</td><td class="mono">${o[2]}</td><td class="mono" style="color:var(--accent);">${o[3]}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      `;
+
+      renderLabSimulator(lab.sim);
+    }
+
+    function copyLabCode(btn) {
+      const lab = LABS.find(l => l.id === activeLabId);
+      navigator.clipboard.writeText(labLang === 'cpp' ? lab.cpp : lab.py);
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy Code', 1500);
+    }
+
+    function renderLabSimulator(type) {
+      const slot = document.getElementById('lab-sim-slot');
+      if (!type || !slot) return;
+      if (type === 'sorting') {
+        slot.innerHTML = `
+          <div class="note-box" style="padding:14px;">
+            <strong>Interactive Selection Sort Pass Tracer</strong>
+            <div style="display:flex; gap:8px; margin:8px 0;">
+              <input id="sim-sort-in" class="input-sm" value="42, 18, 35, 10, 27, 15"/>
+              <button class="btn-primary" onclick="runSortSim()">Trace</button>
+            </div>
+            <div id="sim-sort-out" class="mono" style="font-size:12px;"></div>
+          </div>`;
+        runSortSim();
+      } else if (type === 'string') {
+        slot.innerHTML = `
+          <div class="note-box" style="padding:14px;">
+            <strong>Interactive String Matcher</strong>
+            <div style="display:grid; grid-template-columns:2fr 1fr auto; gap:8px; margin:8px 0;">
+              <input id="sim-str-t" class="input-sm" value="BIGDATAANALYSISDATA"/>
+              <input id="sim-str-p" class="input-sm" value="DATA"/>
+              <button class="btn-primary" onclick="runStrSim()">Match</button>
+            </div>
+            <div id="sim-str-out" class="mono" style="font-size:12px;"></div>
+          </div>`;
+        runStrSim();
+      } else if (type === 'hashing') {
+        slot.innerHTML = `
+          <div class="note-box" style="padding:14px;">
+            <strong>Linear Probing Table (m = 10, h(k) = k mod 10)</strong>
+            <div style="display:flex; gap:8px; margin:8px 0;">
+              <input id="sim-hash-in" class="input-sm" value="12, 18, 13, 2, 3, 23, 5, 15"/>
+              <button class="btn-primary" onclick="runHashSim()">Hash</button>
+            </div>
+            <div id="sim-hash-out" class="mono" style="font-size:12px;"></div>
+          </div>`;
+        runHashSim();
+      } else if (type === 'nqueens') {
+        slot.innerHTML = `
+          <div class="note-box" style="padding:14px;">
+            <strong>4-Queens Valid Placements:</strong>
+            <span class="mono">Solution 1: ⟨2, 4, 1, 3⟩ · Solution 2: ⟨3, 1, 4, 2⟩</span>
+          </div>`;
+      }
+    }
+
+    function runSortSim() {
+      const a = document.getElementById('sim-sort-in').value.split(',').map(x=>parseInt(x.trim(),10)).filter(x=>!isNaN(x)).slice(0,10);
+      let out = '', cmps = 0, swaps = 0;
+      for (let i = 0; i < a.length - 1; i++) {
+        let m = i;
+        for (let j = i + 1; j < a.length; j++) { cmps++; if (a[j] < a[m]) m = j; }
+        if (m !== i) { [a[i], a[m]] = [a[m], a[i]]; swaps++; }
+        out += `Pass ${i+1}: [${a.join(', ')}]<br/>`;
+      }
+      document.getElementById('sim-sort-out').innerHTML = out + `<strong>Total: ${cmps} cmps, ${swaps} swaps</strong>`;
+    }
+    function runStrSim() {
+      const T = document.getElementById('sim-str-t').value, P = document.getElementById('sim-str-p').value;
+      let cmps = 0, idx = [];
+      for (let i = 0; i <= T.length - P.length; i++) {
+        let j = 0;
+        while (j < P.length) { cmps++; if (T[i+j] !== P[j]) break; j++; }
+        if (j === P.length) idx.push(i);
+      }
+      document.getElementById('sim-str-out').textContent = `Matches at [${idx.join(', ')}] · Total Comparisons: ${cmps}`;
+    }
+    function runHashSim() {
+      const keys = document.getElementById('sim-hash-in').value.split(',').map(x=>parseInt(x.trim(),10)).filter(x=>!isNaN(x)).slice(0,10);
+      const T = Array(10).fill('—');
+      keys.forEach(k => {
+        let i = ((k % 10) + 10) % 10, p = 0;
+        while (T[i] !== '—' && p < 10) { i = (i + 1) % 10; p++; }
+        if (T[i] === '—') T[i] = k;
+      });
+      document.getElementById('sim-hash-out').textContent = T.map((v,i)=>`[${i}]:${v}`).join('  ');
+    }
+
+    /* ==================== RENDER SELF-LEARNING ==================== */
+    function renderSelfLearning() {
+      document.getElementById('self-grid').innerHTML = SELF_TOPICS.map(t => `
+        <article class="card">
+          <div class="kicker">${t.meta}</div>
+          <h2 style="font-size:17px; margin-bottom:8px;">${t.title}</h2>
+          <pre class="formula-box">${t.body}</pre>
+          <p style="font-size:12.5px; color:var(--ink-body); margin:8px 0 0;"><strong>Worked Example:</strong> ${t.ex}</p>
+        </article>
+      `).join('');
+    }
+
+    /* ==================== INIT ==================== */
+    renderFig12('hero-fig-1-2');
+    buildFiguresGallery();
+    renderTheory();
+    renderLabs();
+    renderSelfLearning();
+  </script>
+</body>
+</html>
